@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "citofono",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] }, // looks at Instagram every minute
+  "vars": {
+    "IG_USERNAME": "il_tuo_profilo", // without @
+    "LINKS": "", // the address `npm run deploy` prints, to count how many of your links are opened
+    // off = notes what arrives and sends nothing. test = answers only TEST_USERS. live = answers everyone.
+    "MODE": "off",
+    "TEST_USERS": "", // usernames, separated by commas
+    // off = the link goes to everyone. on = only to people who follow you (needs Zernio, see SETUP.md).
+    "FOLLOW_CHECK": "off"
+  },
+  // Secrets, never written here: IG_TOKEN and, for the follow check, ZERNIO_KEY.
+  "d1_databases": [{ "binding": "DB", "database_name": "citofono", "database_id": "INCOLLA_QUI_L_ID" }]
+}
