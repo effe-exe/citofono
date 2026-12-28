@@ -159,6 +159,19 @@ test('no link while Instagram will not say who follows', async () => {
   assert.match(texts('lia')[2], /dm\.test/);
 });
 
+test('a keyword that is an everyday word: only a request counts, not a sentence', async () => {
+  const all = { ANIMAZIONE: '5 stili di animazione', VINO: 'La carta dei vini', REGALO: 'Il metodo', MATERIA: 'Sei materiali', CHECKLIST: 'Checklist per la tua app' };
+  let id = 10;
+  for (const [k, t] of Object.entries(all)) await db.prepare('INSERT INTO campaigns VALUES (?,?,NULL,?,?,1,0)').bind(id++, k, t, 'https://example.com/x').run();
+  const no = ["L'animazione è pazzesca, spero che non sia ia", 'Bella animazione', 'che ANIMAZIONE!', 'vorrei saper fare questa animazione', 'buono il vino', 'grazie per il regalo', 'materia grigia', 'manca una checklist', '@amico guarda che animazione'];
+  for (const [i, t] of no.entries()) await say(`no${i}`, t);
+  assert.deepEqual(ig.sent.map((x) => x.text), []); assert.equal(ig.replies.length, 0);
+  const yes = ['Animazione', '#animazione 🔥', 'animazzione', 'Animazione grazie', '@bottega animazione', 'Vino', 'regalo per favore', 'Ciao, mi mandi MATERIA?', 'checklist'];
+  for (const [i, t] of yes.entries()) await say(`si${i}`, t);
+  assert.equal(ig.sent.length, yes.length);
+  ig.consent.add(user('nn')); await dm('nn', 'bella animazione'); assert.equal(texts('nn').length, 0);
+});
+
 test('several keywords: each gets its own link, exact beats typo', async () => {
   await db.exec("INSERT INTO campaigns VALUES (2,'GHOSTY',NULL,'Design','https://example.com/two',1,0)");
   for (const n of ['uno', 'due', 'tre']) ig.follows[user(n)] = true;

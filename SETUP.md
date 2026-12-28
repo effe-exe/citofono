@@ -55,6 +55,8 @@ npm run citofono parola GUIDA "La mia guida" https://iltuosito.it/guida
 
 I commenti scritti prima di accendere la parola non contano: accendila prima di pubblicare il post.
 
+Citofono risponde solo se il resto del commento sembra una richiesta ("ciao", "mi mandi", "grazie"). La lista di queste parole è `ASK`, in `src/match.js`, ed è quasi tutta in italiano: se chi ti segue scrive in un'altra lingua, aggiungi le sue. Scegli comunque una parola che la gente non scriverebbe per caso.
+
 ## 5. Il link solo a chi ti segue (se vuoi)
 Meta dice chi ti segue solo alle app con l'accesso avanzato. Zernio ce l'ha, e Citofono lo chiede a lui.
 

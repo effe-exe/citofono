@@ -17,11 +17,21 @@ export function near(a, b) {
     || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
 }
 
+// Words people use when they ask for something. Any other word means they're just talking: "che bella animazione"
+// is not a request for ANIMAZIONE. Mostly Italian: if your followers write in another language, add their words here.
+const ASK = new Set(words(`si yes ok ciao ehi hey salve buongiorno buonasera voglio vorrei puoi potresti posso avere ricevere serve interessa interessato interessata
+  mi me a io anche anch pure manda mandi mandami mandamelo mandamela mandate mandarmi invia inviami inviarmi dammi passami send want scrivo commento ecco
+  il lo la l i gli le the di link guida skill file prompt in dm direct privato chat qui grazie mille thanks please pls plz pf ti seguo bro fra raga zio capo`));
+
 export function match(campaigns, text, mediaId) {
-  const w = words(text);
+  const w = words(text.replace(/@[\w.]+/g, ' ').replace(/per (favore|piacere|cortesia)/gi, ' '));
+  const asks = (c, n, same) => {
+    const t = words(c.title), extra = t.includes(n) ? t : []; // "ghost studio" for GHOST
+    return w.some((x) => same(x, n)) && w.every((x) => same(x, n) || ASK.has(x) || extra.includes(x));
+  };
   // The keyword, or a title of several words written as one ("ghoststudio").
   const names = (c) => { const t = words(c.title); return [...words(c.keyword), ...(t.length > 1 ? [t.join('')] : [])]; };
   const here = campaigns.filter((c) => !c.media_id || c.media_id === mediaId);
-  const pick = (same) => { const hits = here.filter((c) => names(c).some((n) => w.some((x) => same(x, n)))); return hits.find((c) => c.media_id) ?? hits[0]; };
+  const pick = (same) => { const hits = here.filter((c) => names(c).some((n) => asks(c, n, same))); return hits.find((c) => c.media_id) ?? hits[0]; };
   return pick((x, n) => x === n) ?? pick(near); // a typo never wins over an exact keyword
 }
