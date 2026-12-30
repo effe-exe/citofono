@@ -11,7 +11,7 @@ Usa l'API ufficiale di Meta e gira sul tuo Cloudflare, con le tue chiavi. In mez
 - **DM e storie.** La stessa parola funziona anche scritta in chat o in risposta a una storia.
 - **Errori di battitura.** "gost", "#GHÒST" e "ghosttt!!" vanno bene per GHOST. "host" no.
 - **Chi chiede, non chi chiacchiera.** "Mi mandi ANIMAZIONE?" vale, "che bella animazione" no.
-- **Follow, se lo vuoi.** Il link va solo a chi ti segue. Agli altri chiede di seguirti e poi ricontrolla da solo. Se Instagram non sa dirlo, il link aspetta.
+- **Follow, se lo vuoi.** Il link va solo a chi ti segue. Agli altri chiede di seguirti e poi ricontrolla da solo. Se Instagram non sa dirlo, il link aspetta. Attenzione: le [regole di Meta sullo spam](https://transparency.meta.com/policies/community-standards/spam/) sono contrarie a chiedere un follow in cambio di un contenuto, quindi decidi tu.
 - **Link aperti.** Conta quanti link vengono aperti per ogni parola, senza sapere da chi.
 - **STOP e CANCELLA.** Chi scrive STOP non riceve più niente, chi scrive CANCELLA fa sparire i propri dati.
 - **Chat private.** I messaggi che non c'entrano restano a te: il testo non viene conservato.

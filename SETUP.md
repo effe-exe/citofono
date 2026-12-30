@@ -60,6 +60,8 @@ Citofono risponde solo se il resto del commento sembra una richiesta ("ciao", "m
 ## 5. Il link solo a chi ti segue (se vuoi)
 Meta dice chi ti segue solo alle app con l'accesso avanzato. Zernio ce l'ha, e Citofono lo chiede a lui.
 
+Prima di accenderlo, sappi che le [regole di Meta sullo spam](https://transparency.meta.com/policies/community-standards/spam/) sono contrarie a chiedere un follow in cambio di un contenuto. Decidi tu: di base è spento.
+
 1. Crea un account su [zernio.com](https://zernio.com), poi una chiave API, e salvala: `npx wrangler secret put ZERNIO_KEY`
 2. `npm run citofono zernio`, aspetta un minuto e rilancialo: ti dà il link per collegare il profilo.
 3. Quando dice "collegato", metti `"FOLLOW_CHECK": "on"` e fai `npm run deploy`.
